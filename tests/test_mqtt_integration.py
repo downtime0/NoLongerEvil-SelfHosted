@@ -42,6 +42,7 @@ def make_integration(device_values, shared_values, weather):
         ({"outdoor_temperature": 0}, {}, {"current": {"temp_c": 12}}, "0"),
         ({"outdoor_temperature": 5}, {}, {"current": {"temp_c": 12}}, "5"),
         ({}, {"outside_temperature": 6}, {"current": {"temp_c": 12}}, "6"),
+        ({"outside_temperature": 7}, {}, {"current": {"temp_c": 12}}, "7"),
     ],
 )
 async def test_outdoor_temperature_uses_weather_fallback_and_preserves_zero(
@@ -58,5 +59,9 @@ async def test_outdoor_temperature_uses_weather_fallback_and_preserves_zero(
         if call.args[0].endswith("/outdoor_temperature")
     }
     assert published[f"nest/{serial}/ha/outdoor_temperature"] == expected
-    if device.get("outdoor_temperature") is None and shared.get("outside_temperature") is None:
+    if (
+        device.get("outdoor_temperature") is None
+        and shared.get("outside_temperature") is None
+        and device.get("outside_temperature") is None
+    ):
         state_service.storage.get_user_weather.assert_awaited_once_with("user_1")
