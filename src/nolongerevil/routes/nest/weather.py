@@ -30,6 +30,8 @@ async def handle_weather(request: web.Request) -> web.Response:
     if legacy_query:
         query_postal_code, separator, query_country = legacy_query.partition(",")
         if separator:
+            query_postal_code = query_postal_code.strip()
+            query_country = query_country.strip()
             postal_code = postal_code or query_postal_code
             country = country or query_country
     query_string = request.query_string

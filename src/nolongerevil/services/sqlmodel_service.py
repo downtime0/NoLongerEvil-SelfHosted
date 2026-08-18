@@ -864,10 +864,13 @@ class SQLModelService(AbstractDeviceStateManager):
             weather_info = weather.data.get(location_key)
             if not isinstance(weather_info, dict):
                 return
+            current_weather = weather_info.get("current")
+            if not isinstance(current_weather, dict):
+                return
 
             now = now_ms()
             weather_data = {
-                "current": weather_info.get("current"),
+                "current": current_weather,
                 "location": weather_info.get("location"),
                 "updatedAt": now,
             }
