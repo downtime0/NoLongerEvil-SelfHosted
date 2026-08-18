@@ -245,6 +245,8 @@ class TestSQLModelService:
         [
             {"other-location": {}},
             {"A1B 2C3,CA": "not-an-object"},
+            {"A1B 2C3,CA": {}},
+            {"A1B 2C3,CA": {"current": None}},
         ],
     )
     async def test_sync_user_weather_ignores_missing_or_malformed_location(self, weather_data):
